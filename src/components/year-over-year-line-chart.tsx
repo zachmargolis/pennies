@@ -8,18 +8,14 @@ import {
 import { axisLeft as d3AxisLeft, axisBottom as d3AxisBottom } from "d3-axis";
 import { scaleLinear as d3ScaleLinear } from "d3-scale";
 import { line as d3Line, curveMonotoneX as d3CurveMonotoneX } from "d3-shape";
-import {
-  forceSimulation as d3ForceSimulation,
-  forceCollide as d3ForceCollide,
-  forceX as d3ForceX,
-  forceY as d3ForceY,
-} from "d3-force";
+
 import { Row } from "../data";
 import Axis from "./axis";
 import { PLAIN_NUMBER_FORMAT, USD_FORMAT, USD_FORMAT_CENTS } from "../formats";
 import { translate } from "../svg";
 import { DataContext, Division, isFamily, toDivision } from "../context/data-context";
 import { last } from "../array";
+import { forceYLabels } from "../force-labels";
 
 export enum Mode {
   COUNT,
@@ -140,18 +136,20 @@ export function YearOverYearLineChart({
 
     const labels = [...familyLabels, ...topFriendsLabels];
 
-    const simulation = d3ForceSimulation(labels)
-      .force("x", d3ForceX(0))
-      .force(
-        "y",
-        d3ForceY((d: Label) => y(yGetter(d.rows))),
-      )
-      .force("collide", d3ForceCollide(4))
-      .stop();
+    forceYLabels(labels);
 
-    for (let tick = 0; tick < 120; ++tick) {
-      simulation.tick();
-    }
+    // const simulation = d3ForceSimulation(labels)
+    //   .force("x", d3ForceX(0))
+    //   .force(
+    //     "y",
+    //     d3ForceY((d) => d.y),
+    //   )
+    //   .force("collide", d3ForceCollide(4))
+    //   .stop();
+
+    // for (let tick = 0; tick < 120; ++tick) {
+    //   simulation.tick();
+    // }
 
     return new Map(labels.map((d) => [d.person, d.y]));
   }, [byPersonByYear]);
