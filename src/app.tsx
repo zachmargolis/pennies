@@ -21,6 +21,7 @@ import {
 import { RankMode } from "./awards";
 import { RelativeFrequencyChart } from "./components/relative-frequency-chart";
 import { LinkableH1, LinkableH2, LinkableH3, LinkableH4 } from "./components/linkable-heading";
+import { ProgressionChart } from "./components/progression-chart";
 
 const WIDTH = 510;
 
@@ -92,6 +93,10 @@ export function App({
           <div>
             <Legend />
           </div>
+
+          <LinkableH3>Progression</LinkableH3>
+          <p>How each of us tracked against our totals throughout the year</p>
+          <ProgressionChart />
 
           <LinkableH3>Streaks</LinkableH3>
           <p>A streak is two or more consecutive days of finds.</p>
