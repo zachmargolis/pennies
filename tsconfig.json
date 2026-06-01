@@ -4,7 +4,7 @@
     "checkJs": true,
     "target": "ESNext",
     "useDefineForClassFields": true,
-    "module": "preserve",
+    "module": "nodenext",
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "skipLibCheck": true,
     "paths": {
