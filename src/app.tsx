@@ -32,6 +32,8 @@ export function App({
   data: Row[] | undefined;
   isInteractive: boolean;
 }) {
+  const leaderboardFriendsCount = 3;
+
   return (
     <DataContextProvider data={data} width={WIDTH}>
       <article>
@@ -59,7 +61,7 @@ export function App({
             data={data}
             height={200}
             mode={Mode.COUNT}
-            leaderboardFriendsCount={3}
+            leaderboardFriendsCount={leaderboardFriendsCount}
           />
           <LinkableH3>
             By Amount <small>(USD only)</small>
@@ -68,7 +70,7 @@ export function App({
             data={data}
             height={150}
             mode={Mode.AMOUNT_USD}
-            leaderboardFriendsCount={3}
+            leaderboardFriendsCount={leaderboardFriendsCount}
           />
         </div>
         <h3>
@@ -96,7 +98,7 @@ export function App({
 
           <LinkableH3>Progression</LinkableH3>
           <p>How each of us tracked against our totals throughout the year</p>
-          <ProgressionChart />
+          <ProgressionChart leaderboardFriendsCount={leaderboardFriendsCount} />
 
           <LinkableH3>Streaks</LinkableH3>
           <p>A streak is two or more consecutive days of finds.</p>

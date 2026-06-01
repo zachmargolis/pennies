@@ -1,6 +1,6 @@
 import { scaleTime as d3ScaleTime, scaleLinear as d3ScaleLinear } from "d3-scale";
 import { useContext } from "preact/hooks";
-import { DataContext } from "../context/data-context";
+import { DataContext, Division, isFamily } from "../context/data-context";
 import { axisBottom as d3AxisBottom, axisLeft as d3AxisLeft } from "d3-axis";
 import { MONTH_FORMAT } from "../formats";
 import { translate } from "../svg";
@@ -48,10 +48,14 @@ function toCumulativeDays(rows: Row[]): CumulativeDay[] {
   return cumulative;
 }
 
-export function ProgressionChart() {
+export function ProgressionChart({
+  leaderboardFriendsCount = 0,
+}: {
+  leaderboardFriendsCount: number;
+}) {
   const padding = { top: 20, left: 50, right: 15, bottom: 50 };
-  const height = 200;
-  const { color, byPerson, width, currentYearExtent } = useContext(DataContext);
+  const { color, byPerson, width, currentYearExtent, division } = useContext(DataContext);
+  const height = division == Division.FAMILY ? 200 : 300;
 
   const widthToFit = width - (padding.left + padding.right);
   const heightToFit = height - (padding.top + padding.bottom);
@@ -77,9 +81,18 @@ export function ProgressionChart() {
     };
   });
 
-  const labels = data.map(({ last }) => {
-    return { x: 0, y: y(last.count) };
+  const allLabels = data.map(({ person, last }) => {
+    return { person, x: 0, y: y(last.count) };
   });
+
+  const familyLabels = allLabels.filter(({ person }) => isFamily(person));
+  const topFriendsLabels = allLabels
+    .filter(({ person }) => !isFamily(person))
+    .sort((a, b) => d3Ascending(a.y, b.y))
+    .slice(0, leaderboardFriendsCount);
+
+  const labels = [...familyLabels, ...topFriendsLabels];
+
   forceYLabels(labels);
 
   const line = d3Line<CumulativeDay>()
@@ -109,12 +122,14 @@ export function ProgressionChart() {
                 cx={x(last.date)}
                 cy={y(last.count)}
               />
-              <text
-                className="end-label"
-                transform={translate(x(last.date) + 2 * DOT_RADIUS, labelY)}
-              >
-                {person}
-              </text>
+              {labelY && (
+                <text
+                  className="end-label"
+                  transform={translate(widthToFit + 2 * DOT_RADIUS, labelY)}
+                >
+                  {person}
+                </text>
+              )}
             </g>
           );
         })}
