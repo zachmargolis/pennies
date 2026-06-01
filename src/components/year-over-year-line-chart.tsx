@@ -135,21 +135,7 @@ export function YearOverYearLineChart({
       .slice(0, leaderboardFriendsCount);
 
     const labels = [...familyLabels, ...topFriendsLabels];
-
     forceYLabels(labels);
-
-    // const simulation = d3ForceSimulation(labels)
-    //   .force("x", d3ForceX(0))
-    //   .force(
-    //     "y",
-    //     d3ForceY((d) => d.y),
-    //   )
-    //   .force("collide", d3ForceCollide(4))
-    //   .stop();
-
-    // for (let tick = 0; tick < 120; ++tick) {
-    //   simulation.tick();
-    // }
 
     return new Map(labels.map((d) => [d.person, d.y]));
   }, [byPersonByYear]);
