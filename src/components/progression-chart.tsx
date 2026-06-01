@@ -1,30 +1,124 @@
-import { scaleTime as d3ScaleTime } from "d3-scale";
+import { scaleTime as d3ScaleTime, scaleLinear as d3ScaleLinear } from "d3-scale";
 import { useContext } from "preact/hooks";
 import { DataContext } from "../context/data-context";
-import { axisBottom as d3AxisBottom } from "d3-axis";
+import { axisBottom as d3AxisBottom, axisLeft as d3AxisLeft } from "d3-axis";
 import { MONTH_FORMAT } from "../formats";
 import { translate } from "../svg";
 import Axis from "./axis";
+import { utcDay as d3UtcDay, utcYear as d3UtcYear } from "d3-time";
+import { group as d3Group, min as d3Min, max as d3Max, ascending as d3Ascending } from "d3-array";
+import { Row } from "../data";
+import { line as d3Line, curveBumpX as d3CurveBumpX } from "d3-shape";
+import { last } from "../array";
+import { forceYLabels } from "../force-labels";
+
+export interface CumulativeDay {
+  date: Date;
+  count: number;
+}
+
+function toCumulativeDays(rows: Row[]): CumulativeDay[] {
+  if (!rows.length) {
+    return [];
+  }
+
+  const interval = d3UtcDay;
+  const byDay = d3Group(rows, (row) => interval.floor(row.timestamp));
+
+  const yearStart = d3UtcYear.floor(d3Min(byDay.keys()) as Date);
+  const cumulative: CumulativeDay[] = [
+    {
+      date: yearStart,
+      count: 0,
+    },
+  ];
+
+  let lastCount = 0;
+  Array.from(byDay.keys())
+    .sort((a, b) => d3Ascending(a, b))
+    .forEach((date) => {
+      const count = byDay.get(date)?.length || 0;
+      lastCount += count;
+      cumulative.push({
+        date,
+        count: lastCount,
+      });
+    });
+
+  return cumulative;
+}
 
 export function ProgressionChart() {
-  const padding = { top: 20, left: 15, right: 15, bottom: 50 };
+  const padding = { top: 20, left: 50, right: 15, bottom: 50 };
   const height = 200;
-  const { byPerson, width, currentYearExtent, currentYear } = useContext(DataContext);
+  const { color, byPerson, width, currentYearExtent } = useContext(DataContext);
 
-  const x = d3ScaleTime().domain(currentYearExtent).range([0, width]).nice();
+  const widthToFit = width - (padding.left + padding.right);
+  const heightToFit = height - (padding.top + padding.bottom);
+
+  const maxY = d3Max(byPerson, ([_key, person]) => person.length) as number;
+  const x = d3ScaleTime().domain(currentYearExtent).range([0, widthToFit]).nice();
+  const y = d3ScaleLinear().domain([0, maxY]).range([heightToFit, 0]).nice();
   const axisMargin = 10;
 
   const xAxis = d3AxisBottom(x).tickFormat((d, i) =>
     // These are always scoped to 1 year at a time, return a blank value instead of a second January
     i < 12 ? MONTH_FORMAT(d) : "",
   );
+  const yAxis = d3AxisLeft(y);
 
+  const data = byPerson.map(([person, rows]) => {
+    const cumulative = toCumulativeDays(rows);
 
+    return {
+      person,
+      cumulative,
+      last: last(cumulative),
+    };
+  });
 
-  return <svg
-    width={width + padding.left + padding.right}
-    height={height}
-  >
-    <Axis axis={xAxis} transform={translate(padding.left, height - padding.bottom + axisMargin)} />
-  </svg>
+  const labels = data.map(({ last }) => {
+    return { x: 0, y: y(last.count) };
+  });
+  forceYLabels(labels);
+
+  const line = d3Line<CumulativeDay>()
+    .x(({ date }) => x(date))
+    .y(({ count }) => y(count))
+    .curve(d3CurveBumpX);
+
+  const DOT_RADIUS = 3;
+
+  return (
+    <svg width={width + padding.left + padding.right} height={height}>
+      <Axis
+        axis={xAxis}
+        transform={translate(padding.left, height - padding.bottom + axisMargin)}
+      />
+      <Axis axis={yAxis} transform={translate(padding.left, padding.top)} />
+      <g transform={translate(padding.left, padding.top)}>
+        {data.map(({ person, cumulative, last }, idx) => {
+          const { y: labelY } = labels[idx] || {};
+          return (
+            <g>
+              <path className="line" stroke={color(person)} d={line(cumulative) || ""} />
+              <circle
+                className="dot"
+                fill={color(person)}
+                r={DOT_RADIUS}
+                cx={x(last.date)}
+                cy={y(last.count)}
+              />
+              <text
+                className="end-label"
+                transform={translate(x(last.date) + 2 * DOT_RADIUS, labelY)}
+              >
+                {person}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
 }
