@@ -25,8 +25,8 @@ export function AllTimeTable({ data }: { data: Row[] }) {
     ([personA, byYearA], [personB, byYearB]) =>
       d3Ascending(toDivision(personA), toDivision(personB)) ||
       d3Descending(
-        byYearA.values().reduce((sum, rows) => sum + rows.length, 0),
-        byYearB.values().reduce((sum, rows) => sum + rows.length, 0),
+        Array.from(byYearA.values()).reduce((sum, rows) => sum + rows.length, 0),
+        Array.from(byYearB.values()).reduce((sum, rows) => sum + rows.length, 0),
       ) ||
       d3Ascending(personA, personB),
   );
