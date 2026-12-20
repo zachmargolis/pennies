@@ -194,24 +194,24 @@ export const COIN_MAPPING: Record<string, Coin> = {
     color: "wheat",
   },
   // https://en.numista.com/catalogue/pieces10140.html
-  "0.02MXP": {
+  "0.02MXN": {
     name: "2 Centavo",
     diameter: 25 * mmToInch,
     color: "brown",
   },
-  "0.5MXP": {
+  "0.5MXN": {
     name: "50 Centavo",
     diameter: 17 * mmToInch,
     color: "silver",
   },
-  "1MXP": {
+  "1MXN": {
     name: "1 Peso",
     diameter: 21 * mmToInch,
     innerColor: "antiquewhite",
     outerColor: "silver",
   },
   // https://en.numista.com/818
-  "5MXP": {
+  "5MXN": {
     name: "5 Pesos",
     diameter: 27.24 * mmToInch,
     color: "wheat",
