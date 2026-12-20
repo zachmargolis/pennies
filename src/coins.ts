@@ -280,6 +280,17 @@ export const COIN_MAPPING: Record<string, Coin> = {
     diameter: 26.3 * mmToInch,
     color: "tan",
   },
+  // https://en.numista.com/7078
+  "0.01NIS": {
+    name: "1 New Sheqel",
+    diameter: 18 * mmToInch,
+    color: "gray",
+  },
+  "0.01PLN": {
+    name: "1 Grosz",
+    diameter: 15.5 * mmToInch,
+    color: "darkgoldenrod",
+  }
 };
 
 /**
