@@ -14,7 +14,7 @@
     "preview": "npm run build && mkdir -p tmp && (ln -w -s ../_site tmp/pennies || true) && npx serve tmp --no-clipboard",
     "clean": "rm -rf dist _site tmp",
     "lint": "oxlint && oxfmt",
-    "test": "vitest .",
+    "test": "vitest . --run",
     "typecheck": "tsc --noEmit --project tsconfig.json"
   },
   "dependencies": {
