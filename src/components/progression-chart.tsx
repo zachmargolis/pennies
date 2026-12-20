@@ -2,7 +2,7 @@ import { scaleTime as d3ScaleTime, scaleLinear as d3ScaleLinear } from "d3-scale
 import { useContext } from "preact/hooks";
 import { DataContext, Division, isFamily } from "../context/data-context";
 import { axisBottom as d3AxisBottom, axisLeft as d3AxisLeft } from "d3-axis";
-import { MONTH_FORMAT } from "../formats";
+import { DATE_FORMAT, MONTH_FORMAT } from "../formats";
 import { translate } from "../svg";
 import Axis from "./axis";
 import { utcDay as d3UtcDay, utcYear as d3UtcYear } from "d3-time";
@@ -121,7 +121,9 @@ export function ProgressionChart({
                 r={DOT_RADIUS}
                 cx={x(last.date)}
                 cy={y(last.count)}
-              />
+              >
+                <title>{person}: {last.count} as of {DATE_FORMAT(last.date)}</title>
+              </circle>
               {labelY && (
                 <text
                   className="end-label"
