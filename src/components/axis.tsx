@@ -2,7 +2,6 @@ import { Axis as D3Axis } from "d3-axis";
 import { NumberValue } from "d3-scale";
 import { select } from "d3-selection";
 import { VNode } from "preact";
-import { useRef, useEffect } from "preact/hooks";
 
 function Axis({
   axis,
@@ -15,15 +14,17 @@ function Axis({
   rotateLabels?: boolean;
   className?: string;
 }): VNode {
-  const ref = useRef(null as SVGGElement | null);
-
-  useEffect(() => {
-    if (ref.current) {
-      select(ref.current).call(axis).classed("rotate-labels", !!rotateLabels);
-    }
-  }, [axis, rotateLabels]);
-
-  return <g ref={ref} className={className} transform={transform} />;
+  return (
+    <g
+      ref={(current) =>
+        select(current as SVGGElement)
+          .call(axis)
+          .classed("rotate-labels", !!rotateLabels)
+      }
+      className={className}
+      transform={transform}
+    />
+  );
 }
 
 export default Axis;

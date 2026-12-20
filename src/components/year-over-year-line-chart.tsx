@@ -135,6 +135,7 @@ export function YearOverYearLineChart({
       .slice(0, leaderboardFriendsCount);
 
     const labels = [...familyLabels, ...topFriendsLabels];
+
     forceYLabels(labels);
 
     return new Map(labels.map((d) => [d.person, d.y]));
