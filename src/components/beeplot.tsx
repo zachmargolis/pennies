@@ -22,7 +22,17 @@ import { COIN_MAPPING, coin, Coin as CoinData, PENNY_END_DATE } from "../coins";
 import { slices } from "../array";
 import { Coin, HtmlCoin } from "./coin";
 
-export function BeePlot({ shouldBlur = false }: { shouldBlur?: boolean }) {
+export function BeePlot({
+  shouldBlur = false,
+  showNames = true,
+  width: inWidth,
+  height: inHeight,
+}: {
+  shouldBlur?: boolean;
+  showNames?: boolean;
+  width?: number;
+  height?: number;
+}) {
   const padding = { top: 20, left: 15, right: 15, bottom: 20 };
   const rowSpacing = 30;
   const { byPerson, width, currentYearExtent, currentYear } = useContext(DataContext);
@@ -58,8 +68,9 @@ export function BeePlot({ shouldBlur = false }: { shouldBlur?: boolean }) {
 
   return (
     <svg
-      width={width + padding.left + padding.right}
+      width={inWidth || width + padding.left + padding.right}
       height={
+        inHeight ||
         axisHeight + heights.reduce((a, b) => a + b + rowSpacing, 0) + padding.top + padding.bottom
       }
     >
@@ -91,9 +102,11 @@ export function BeePlot({ shouldBlur = false }: { shouldBlur?: boolean }) {
             padding.top + axisHeight + heights.slice(0, i).reduce((a, b) => a + b + rowSpacing, 0),
           )}
         >
-          <text className="name" transform={translate(0, -5)}>
-            {person}
-          </text>
+          {showNames && (
+            <text className="name" transform={translate(0, -5)}>
+              {person}
+            </text>
+          )}
           <g filter={shouldBlur ? "url(#blur)" : undefined}>
             {personRows.map((row) => (
               <g transform={translate(row.x ?? 0, (row.y ?? 0) + Math.ceil(heights[i] / 2))}>

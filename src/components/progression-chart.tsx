@@ -122,7 +122,9 @@ export function ProgressionChart({
                 cx={x(last.date)}
                 cy={y(last.count)}
               >
-                <title>{person}: {last.count} as of {DATE_FORMAT(last.date)}</title>
+                <title>
+                  {person}: {last.count} as of {DATE_FORMAT(last.date)}
+                </title>
               </circle>
               {labelY && (
                 <text
