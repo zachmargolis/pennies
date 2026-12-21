@@ -251,6 +251,12 @@ export const COIN_MAPPING: Record<string, Coin> = {
     diameter: 23.5 * mmToInch,
     color: "orange",
   },
+  // https://en.numista.com/1589
+  "100JPY": {
+    name: "100 Yen",
+    diameter: 22.5 & mmToInch,
+    color: "silver",
+  },
   "0.2AUD": {
     name: "20 Australian cents",
     shortName: "20 cents",
@@ -286,10 +292,30 @@ export const COIN_MAPPING: Record<string, Coin> = {
     diameter: 18 * mmToInch,
     color: "gray",
   },
+  // https://en.numista.com/526
   "0.01PLN": {
     name: "1 Grosz",
     diameter: 15.5 * mmToInch,
     color: "darkgoldenrod",
+  },
+  // https://en.numista.com/7
+  "2FRF": {
+    name: "2 Francs",
+    diameter: 26.5 * mmToInch,
+    color: "silver",
+  },
+  // https://en.numista.com/975
+  "0.2SGP": {
+    name: "20 Singapore cents",
+    diameter: 23.6 * mmToInch,
+    color: "brown",
+  },
+  // https://en.numista.com/165951
+  "10DOP": {
+    name: "10 Pesos Dominicanos",
+    diameter: 27.0 * mmToInch,
+    innerColor: "gold",
+    outerColor: "silver",
   },
 };
 
