@@ -290,7 +290,7 @@ export const COIN_MAPPING: Record<string, Coin> = {
     name: "1 Grosz",
     diameter: 15.5 * mmToInch,
     color: "darkgoldenrod",
-  }
+  },
 };
 
 /**
