@@ -8,7 +8,7 @@ import Axis from "./axis";
 import { utcDay as d3UtcDay, utcYear as d3UtcYear } from "d3-time";
 import { group as d3Group, min as d3Min, max as d3Max, ascending as d3Ascending } from "d3-array";
 import { Row } from "../data";
-import { line as d3Line, curveBumpX as d3CurveBumpX } from "d3-shape";
+import { line as d3Line, curveStepAfter as d3CurveStepAfter } from "d3-shape";
 import { last } from "../array";
 import { forceYLabels } from "../force-labels";
 
@@ -98,7 +98,7 @@ export function ProgressionChart({
   const line = d3Line<CumulativeDay>()
     .x(({ date }) => x(date))
     .y(({ count }) => y(count))
-    .curve(d3CurveBumpX);
+    .curve(d3CurveStepAfter);
 
   const DOT_RADIUS = 3;
 
