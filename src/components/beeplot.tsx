@@ -21,6 +21,7 @@ import { Row } from "../data";
 import { COIN_MAPPING, coin, Coin as CoinData, PENNY_END_DATE } from "../coins";
 import { slices } from "../array";
 import { Coin, HtmlCoin } from "./coin";
+import { Blur } from "./blur";
 
 export function BeePlot({
   shouldBlur = false,
@@ -66,6 +67,8 @@ export function BeePlot({
     byPerson,
   );
 
+  const blur = Blur({ enabled: shouldBlur });
+
   return (
     <svg
       width={inWidth || width + padding.left + padding.right}
@@ -74,11 +77,7 @@ export function BeePlot({
         axisHeight + heights.reduce((a, b) => a + b + rowSpacing, 0) + padding.top + padding.bottom
       }
     >
-      {shouldBlur ? (
-        <filter id="blur">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="8" />
-        </filter>
-      ) : undefined}
+      {blur.definition}
       <Axis axis={xAxis} transform={translate(padding.left, padding.top)} />
       {showPennyDiscontinued && (
         <g transform={translate(padding.left, padding.top)}>
@@ -107,7 +106,7 @@ export function BeePlot({
               {person}
             </text>
           )}
-          <g filter={shouldBlur ? "url(#blur)" : undefined}>
+          <g filter={blur.filter}>
             {personRows.map((row) => (
               <g transform={translate(row.x ?? 0, (row.y ?? 0) + Math.ceil(heights[i] / 2))}>
                 <Coin
