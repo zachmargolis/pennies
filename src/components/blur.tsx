@@ -1,7 +1,13 @@
 import { ComponentChildren } from "preact";
 
 interface BlurParts {
+  /**
+   * Render this element inside an SVG somewhere to define the filter
+   */
   definition: ComponentChildren;
+  /**
+   * Render this as as filter={blur.filter} to blur an SVG element
+   */
   filter: string | undefined;
 }
 

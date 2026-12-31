@@ -11,6 +11,7 @@ import { Row } from "../data";
 import { line as d3Line, curveStepAfter as d3CurveStepAfter } from "d3-shape";
 import { last } from "../array";
 import { forceYLabels } from "../force-labels";
+import { Blur } from "./blur";
 
 export interface CumulativeDay {
   date: Date;
@@ -50,8 +51,10 @@ function toCumulativeDays(rows: Row[]): CumulativeDay[] {
 
 export function ProgressionChart({
   leaderboardFriendsCount = 0,
+  shouldBlur = false,
 }: {
   leaderboardFriendsCount: number;
+  shouldBlur?: boolean;
 }) {
   const padding = { top: 20, left: 50, right: 15, bottom: 50 };
   const { color, byPerson, width, currentYearExtent, division } = useContext(DataContext);
@@ -102,8 +105,11 @@ export function ProgressionChart({
 
   const DOT_RADIUS = 3;
 
+  const blur = Blur({ enabled: shouldBlur });
+
   return (
     <svg width={width + padding.left + padding.right} height={height}>
+      {blur.definition}
       <Axis
         axis={xAxis}
         transform={translate(padding.left, height - padding.bottom + axisMargin)}
@@ -130,6 +136,7 @@ export function ProgressionChart({
                 <text
                   className="end-label"
                   transform={translate(widthToFit + 2 * DOT_RADIUS, labelY)}
+                  filter={blur.filter}
                 >
                   {person}
                 </text>
