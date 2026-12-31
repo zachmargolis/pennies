@@ -320,6 +320,13 @@ export const COIN_MAPPING: Record<string, Coin> = {
 };
 
 /**
+ * Used to ballpark convert to dollars, so that 100 JPY doesn't count as "more" than 1 USD for "Most Valuable" award
+ */
+export const CURRENCY_BASIS: Record<string, number> = {
+  JPY: 0.01,
+};
+
+/**
  * Creates a single string "key" for a coin
  */
 export function coin(d: Row): string {

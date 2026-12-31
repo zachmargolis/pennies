@@ -1,6 +1,7 @@
 import { group as d3Group, descending as d3Descending, ascending as d3Ascending } from "d3-array";
 import { Row } from "./data";
 import { Division, toDivision } from "./context/data-context";
+import { CURRENCY_BASIS } from "./coins";
 
 interface RankRow {
   person: string;
@@ -197,6 +198,11 @@ type PersonCurrencyCount = CurrencyCount & {
   person: string;
 };
 
+function normalizedValue(c: CurrencyCount) {
+  const basis = c.currency in CURRENCY_BASIS ? CURRENCY_BASIS[c.currency] : 1;
+  return c.value * basis;
+}
+
 export function topValues({
   data,
   year,
@@ -219,8 +225,8 @@ export function topValues({
       }),
     )
     .sort(
-      ({ value: valueA, person: personA }, { value: valueB, person: personB }) =>
-        d3Descending(valueA, valueB) || d3Ascending(personA, personB),
+      (a, b) =>
+        d3Descending(normalizedValue(a), normalizedValue(b)) || d3Ascending(a.person, b.person),
     )
     .slice(0, count);
 }
