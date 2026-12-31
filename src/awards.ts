@@ -1,7 +1,7 @@
 import { group as d3Group, descending as d3Descending, ascending as d3Ascending } from "d3-array";
 import { Row } from "./data";
 import { Division, toDivision } from "./context/data-context";
-import { CURRENCY_BASIS } from "./coins";
+import { CURRENCIES } from "./coins";
 
 interface RankRow {
   person: string;
@@ -199,7 +199,7 @@ type PersonCurrencyCount = CurrencyCount & {
 };
 
 function normalizedValue(c: CurrencyCount) {
-  const basis = c.currency in CURRENCY_BASIS ? CURRENCY_BASIS[c.currency] : 1;
+  const basis = CURRENCIES[c.currency]?.basis ?? 1;
   return c.value * basis;
 }
 

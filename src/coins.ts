@@ -319,11 +319,19 @@ export const COIN_MAPPING: Record<string, Coin> = {
   },
 };
 
-/**
- * Used to ballpark convert to dollars, so that 100 JPY doesn't count as "more" than 1 USD for "Most Valuable" award
- */
-export const CURRENCY_BASIS: Record<string, number> = {
-  JPY: 0.01,
+interface CurrencyConfig {
+  /**
+   * Used to ballpark convert to dollars, so that 100 JPY doesn't count as "more" than 1 USD for "Most Valuable" award
+   */
+  basis: number;
+  precision: number;
+}
+
+export const CURRENCIES: Record<string, CurrencyConfig> = {
+  JPY: {
+    basis: 0.01,
+    precision: 0,
+  },
 };
 
 /**
@@ -334,8 +342,8 @@ export function coin(d: Row): string {
 }
 
 export function round(num: number, precision = 2, currency = "USD") {
-  if (currency === "JPY") {
-    return num.toFixed(0);
+  if (currency in CURRENCIES) {
+    return num.toFixed(CURRENCIES[currency].precision);
   }
 
   return num.toFixed(precision);
