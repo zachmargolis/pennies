@@ -158,9 +158,8 @@ export function App({
         <p>
           In early November 2025, the US Treasury stopped distributing pennies. I added this chart
           that shows the frequency of the top few coins and bills found over time, wondering if we
-          would be able to see an effect from the discontinuation of the penny. The chart is
-          bucketed quarterly, and it's been less than a full quarter since the end, so it's a little
-          hard to say. Next year this might be a much more interesting chart!
+          would be able to see an effect from the discontinuation of the penny. A little over a year in,
+          we seem to be finding a lot of pennies still!
         </p>
         <div className="overflow-x-scroll">
           <RelativeFrequencyChart height={250} data={data} topN={5} />
