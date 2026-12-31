@@ -158,8 +158,8 @@ export function App({
         <p>
           In early November 2025, the US Treasury stopped distributing pennies. I added this chart
           that shows the frequency of the top few coins and bills found over time, wondering if we
-          would be able to see an effect from the discontinuation of the penny. A little over a year in,
-          we seem to be finding a lot of pennies still!
+          would be able to see an effect from the discontinuation of the penny. A little over a year
+          in, we seem to be finding a lot of pennies still!
         </p>
         <div className="overflow-x-scroll">
           <RelativeFrequencyChart height={250} data={data} topN={5} />
@@ -182,7 +182,8 @@ export function App({
           visualizations. Most of the time we note what coins we find (such as "a scuffed penny" or
           "a dime and a nickel") but sometimes we forget, so I have to take a guess (a blurry dime
           and nickel with no reference are hard to tell apart). For friends, I enter them in the
-          spreadsheet as soon as they send them to me, because I don't want to forget where sent it.
+          spreadsheet as soon as they send them to me, because I don't want to forget where somebody
+          sent it.
         </p>
         <p>
           Feel free to{" "}
