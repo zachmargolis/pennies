@@ -194,24 +194,24 @@ export const COIN_MAPPING: Record<string, Coin> = {
     color: "wheat",
   },
   // https://en.numista.com/catalogue/pieces10140.html
-  "0.02MXP": {
+  "0.02MXN": {
     name: "2 Centavo",
     diameter: 25 * mmToInch,
     color: "brown",
   },
-  "0.5MXP": {
+  "0.5MXN": {
     name: "50 Centavo",
     diameter: 17 * mmToInch,
     color: "silver",
   },
-  "1MXP": {
+  "1MXN": {
     name: "1 Peso",
     diameter: 21 * mmToInch,
     innerColor: "antiquewhite",
     outerColor: "silver",
   },
   // https://en.numista.com/818
-  "5MXP": {
+  "5MXN": {
     name: "5 Pesos",
     diameter: 27.24 * mmToInch,
     color: "wheat",
@@ -251,6 +251,12 @@ export const COIN_MAPPING: Record<string, Coin> = {
     diameter: 23.5 * mmToInch,
     color: "orange",
   },
+  // https://en.numista.com/1589
+  "100JPY": {
+    name: "100 Yen",
+    diameter: 22.5 & mmToInch,
+    color: "silver",
+  },
   "0.2AUD": {
     name: "20 Australian cents",
     shortName: "20 cents",
@@ -280,6 +286,52 @@ export const COIN_MAPPING: Record<string, Coin> = {
     diameter: 26.3 * mmToInch,
     color: "tan",
   },
+  // https://en.numista.com/7078
+  "0.01NIS": {
+    name: "1 New Sheqel",
+    diameter: 18 * mmToInch,
+    color: "gray",
+  },
+  // https://en.numista.com/526
+  "0.01PLN": {
+    name: "1 Grosz",
+    diameter: 15.5 * mmToInch,
+    color: "darkgoldenrod",
+  },
+  // https://en.numista.com/7
+  "2FRF": {
+    name: "2 Francs",
+    diameter: 26.5 * mmToInch,
+    color: "silver",
+  },
+  // https://en.numista.com/975
+  "0.2SGP": {
+    name: "20 Singapore cents",
+    diameter: 23.6 * mmToInch,
+    color: "brown",
+  },
+  // https://en.numista.com/165951
+  "10DOP": {
+    name: "10 Pesos Dominicanos",
+    diameter: 27.0 * mmToInch,
+    innerColor: "gold",
+    outerColor: "silver",
+  },
+};
+
+interface CurrencyConfig {
+  /**
+   * Used to ballpark convert to dollars, so that 100 JPY doesn't count as "more" than 1 USD for "Most Valuable" award
+   */
+  basis: number;
+  precision: number;
+}
+
+export const CURRENCIES: Record<string, CurrencyConfig> = {
+  JPY: {
+    basis: 0.01,
+    precision: 0,
+  },
 };
 
 /**
@@ -290,8 +342,8 @@ export function coin(d: Row): string {
 }
 
 export function round(num: number, precision = 2, currency = "USD") {
-  if (currency === "JPY") {
-    return num.toFixed(0);
+  if (currency in CURRENCIES) {
+    return num.toFixed(CURRENCIES[currency].precision);
   }
 
   return num.toFixed(precision);

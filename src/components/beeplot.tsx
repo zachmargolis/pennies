@@ -21,8 +21,19 @@ import { Row } from "../data";
 import { COIN_MAPPING, coin, Coin as CoinData, PENNY_END_DATE } from "../coins";
 import { slices } from "../array";
 import { Coin, HtmlCoin } from "./coin";
+import { Blur } from "./blur";
 
-export function BeePlot({ shouldBlur = false }: { shouldBlur?: boolean }) {
+export function BeePlot({
+  shouldBlur = false,
+  showNames = true,
+  width: inWidth,
+  height: inHeight,
+}: {
+  shouldBlur?: boolean;
+  showNames?: boolean;
+  width?: number;
+  height?: number;
+}) {
   const padding = { top: 20, left: 15, right: 15, bottom: 20 };
   const rowSpacing = 30;
   const { byPerson, width, currentYearExtent, currentYear } = useContext(DataContext);
@@ -56,18 +67,17 @@ export function BeePlot({ shouldBlur = false }: { shouldBlur?: boolean }) {
     byPerson,
   );
 
+  const blur = Blur({ enabled: shouldBlur });
+
   return (
     <svg
-      width={width + padding.left + padding.right}
+      width={inWidth || width + padding.left + padding.right}
       height={
+        inHeight ||
         axisHeight + heights.reduce((a, b) => a + b + rowSpacing, 0) + padding.top + padding.bottom
       }
     >
-      {shouldBlur ? (
-        <filter id="blur">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="8" />
-        </filter>
-      ) : undefined}
+      {blur.definition}
       <Axis axis={xAxis} transform={translate(padding.left, padding.top)} />
       {showPennyDiscontinued && (
         <g transform={translate(padding.left, padding.top)}>
@@ -91,10 +101,12 @@ export function BeePlot({ shouldBlur = false }: { shouldBlur?: boolean }) {
             padding.top + axisHeight + heights.slice(0, i).reduce((a, b) => a + b + rowSpacing, 0),
           )}
         >
-          <text className="name" transform={translate(0, -5)}>
-            {person}
-          </text>
-          <g filter={shouldBlur ? "url(#blur)" : undefined}>
+          {showNames && (
+            <text className="name" transform={translate(0, -5)}>
+              {person}
+            </text>
+          )}
+          <g filter={blur.filter}>
             {personRows.map((row) => (
               <g transform={translate(row.x ?? 0, (row.y ?? 0) + Math.ceil(heights[i] / 2))}>
                 <Coin
@@ -132,7 +144,6 @@ export function Legend() {
               .sort((a, b) => d3Ascending(coinMappingKeys.indexOf(a), coinMappingKeys.indexOf(b)))
               .map(
                 (key) =>
-                  // eslint-disable-next-line no-console
                   COIN_MAPPING[key] ||
                   console.warn(`unknown coin key=${key}`) ||
                   COIN_MAPPING["0.01USD"],

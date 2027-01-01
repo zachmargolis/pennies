@@ -21,6 +21,7 @@ import {
 import { RankMode } from "./awards";
 import { RelativeFrequencyChart } from "./components/relative-frequency-chart";
 import { LinkableH1, LinkableH2, LinkableH3, LinkableH4 } from "./components/linkable-heading";
+import { ProgressionChart } from "./components/progression-chart";
 
 const WIDTH = 510;
 
@@ -31,6 +32,8 @@ export function App({
   data: Row[] | undefined;
   isInteractive: boolean;
 }) {
+  const leaderboardFriendsCount = 3;
+
   return (
     <DataContextProvider data={data} width={WIDTH}>
       <article>
@@ -58,7 +61,7 @@ export function App({
             data={data}
             height={200}
             mode={Mode.COUNT}
-            leaderboardFriendsCount={3}
+            leaderboardFriendsCount={leaderboardFriendsCount}
           />
           <LinkableH3>
             By Amount <small>(USD only)</small>
@@ -67,7 +70,7 @@ export function App({
             data={data}
             height={150}
             mode={Mode.AMOUNT_USD}
-            leaderboardFriendsCount={3}
+            leaderboardFriendsCount={leaderboardFriendsCount + 3}
           />
         </div>
         <h3>
@@ -92,6 +95,10 @@ export function App({
           <div>
             <Legend />
           </div>
+
+          <LinkableH3>Progression</LinkableH3>
+          <p>How each of us tracked against our totals throughout the year</p>
+          <ProgressionChart leaderboardFriendsCount={leaderboardFriendsCount} />
 
           <LinkableH3>Streaks</LinkableH3>
           <p>A streak is two or more consecutive days of finds.</p>
@@ -151,9 +158,8 @@ export function App({
         <p>
           In early November 2025, the US Treasury stopped distributing pennies. I added this chart
           that shows the frequency of the top few coins and bills found over time, wondering if we
-          would be able to see an effect from the discontinuation of the penny. The chart is
-          bucketed quarterly, and it's been less than a full quarter since the end, so it's a little
-          hard to say. Next year this might be a much more interesting chart!
+          would be able to see an effect from the discontinuation of the penny. A little over a year
+          in, we seem to be finding a lot of pennies still!
         </p>
         <div className="overflow-x-scroll">
           <RelativeFrequencyChart height={250} data={data} topN={5} />
@@ -176,7 +182,8 @@ export function App({
           visualizations. Most of the time we note what coins we find (such as "a scuffed penny" or
           "a dime and a nickel") but sometimes we forget, so I have to take a guess (a blurry dime
           and nickel with no reference are hard to tell apart). For friends, I enter them in the
-          spreadsheet as soon as they send them to me, because I don't want to forget where sent it.
+          spreadsheet as soon as they send them to me, because I don't want to forget where somebody
+          sent it.
         </p>
         <p>
           Feel free to{" "}

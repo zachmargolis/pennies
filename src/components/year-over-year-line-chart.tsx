@@ -8,18 +8,14 @@ import {
 import { axisLeft as d3AxisLeft, axisBottom as d3AxisBottom } from "d3-axis";
 import { scaleLinear as d3ScaleLinear } from "d3-scale";
 import { line as d3Line, curveMonotoneX as d3CurveMonotoneX } from "d3-shape";
-import {
-  forceSimulation as d3ForceSimulation,
-  forceCollide as d3ForceCollide,
-  forceX as d3ForceX,
-  forceY as d3ForceY,
-} from "d3-force";
+
 import { Row } from "../data";
 import Axis from "./axis";
 import { PLAIN_NUMBER_FORMAT, USD_FORMAT, USD_FORMAT_CENTS } from "../formats";
 import { translate } from "../svg";
 import { DataContext, Division, isFamily, toDivision } from "../context/data-context";
 import { last } from "../array";
+import { forceYLabels } from "../force-labels";
 
 export enum Mode {
   COUNT,
@@ -92,6 +88,7 @@ export function YearOverYearLineChart({
   const yGetter = accessor(mode);
 
   const maxY = d3Max(byPersonByYear, ([_key, person]) => d3Max(person.values(), yGetter));
+  const [, maxYear] = x.domain();
 
   const y =
     mode == Mode.COUNT
@@ -119,8 +116,9 @@ export function YearOverYearLineChart({
       y: number;
     }
 
-    const allLabels: Label[] = Array.from(byPersonByYear.entries()).map(
-      ([person, personByYear]) => {
+    const allLabels: Label[] = Array.from(byPersonByYear.entries())
+      .filter(([, byPersonByYear]) => byPersonByYear.has(maxYear))
+      .map(([person, personByYear]) => {
         const [, lastCoins] = last(Array.from(personByYear.entries()));
         return {
           person,
@@ -129,8 +127,7 @@ export function YearOverYearLineChart({
           x: 0,
           y: y(yGetter(lastCoins)),
         };
-      },
-    );
+      });
 
     const familyLabels = allLabels.filter(({ person }) => isFamily(person));
     const topFriendsLabels = allLabels
@@ -140,18 +137,7 @@ export function YearOverYearLineChart({
 
     const labels = [...familyLabels, ...topFriendsLabels];
 
-    const simulation = d3ForceSimulation(labels)
-      .force("x", d3ForceX(0))
-      .force(
-        "y",
-        d3ForceY((d: Label) => y(yGetter(d.rows))),
-      )
-      .force("collide", d3ForceCollide(4))
-      .stop();
-
-    for (let tick = 0; tick < 120; ++tick) {
-      simulation.tick();
-    }
+    forceYLabels(labels);
 
     return new Map(labels.map((d) => [d.person, d.y]));
   }, [byPersonByYear]);
