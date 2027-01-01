@@ -88,6 +88,7 @@ export function YearOverYearLineChart({
   const yGetter = accessor(mode);
 
   const maxY = d3Max(byPersonByYear, ([_key, person]) => d3Max(person.values(), yGetter));
+  const [, maxYear] = x.domain();
 
   const y =
     mode == Mode.COUNT
@@ -115,8 +116,9 @@ export function YearOverYearLineChart({
       y: number;
     }
 
-    const allLabels: Label[] = Array.from(byPersonByYear.entries()).map(
-      ([person, personByYear]) => {
+    const allLabels: Label[] = Array.from(byPersonByYear.entries())
+      .filter(([, byPersonByYear]) => byPersonByYear.has(maxYear))
+      .map(([person, personByYear]) => {
         const [, lastCoins] = last(Array.from(personByYear.entries()));
         return {
           person,
@@ -125,8 +127,7 @@ export function YearOverYearLineChart({
           x: 0,
           y: y(yGetter(lastCoins)),
         };
-      },
-    );
+      });
 
     const familyLabels = allLabels.filter(({ person }) => isFamily(person));
     const topFriendsLabels = allLabels

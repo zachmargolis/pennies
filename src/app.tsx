@@ -70,7 +70,7 @@ export function App({
             data={data}
             height={150}
             mode={Mode.AMOUNT_USD}
-            leaderboardFriendsCount={leaderboardFriendsCount}
+            leaderboardFriendsCount={leaderboardFriendsCount + 3}
           />
         </div>
         <h3>
